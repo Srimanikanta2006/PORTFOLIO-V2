@@ -14,7 +14,8 @@ const vercettiFont = localFont({
 });
 
 export const metadata: Metadata = {
-	title: "P SRIMANIKANTA ✌️",
+	metadataBase: new URL("https://psmk2006.vercel.app"),
+	title: "P SRIMANIKANTA | psmk2006",
 	description:
 		"Aspiring Software Engineer with hands-on experience in full-stack development and AI/ML systems.",
 	keywords:
@@ -38,17 +39,17 @@ export const metadata: Metadata = {
 		},
 	},
 	openGraph: {
-		title: "P SRIMANIKANTA - Software Engineer",
+		title: "P SRIMANIKANTA | psmk2006",
 		description:
 			"Aspiring Software Engineer with hands-on experience in full-stack development and AI/ML systems.",
-		url: "https://psmkhere.vercel.app",
-		siteName: "P SRIMANIKANTA's Portfolio",
+		url: "https://psmk2006.vercel.app",
+		siteName: "psmk2006",
 		locale: "en_US",
 		type: "website",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "P SRIMANIKANTA - Software Engineer",
+		title: "P SRIMANIKANTA | psmk2006",
 		description:
 			"Aspiring Software Engineer with hands-on experience in full-stack development and AI/ML systems.",
 	},

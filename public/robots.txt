@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /_next/static/chunks/app/
 Allow: /
 
-Sitemap: https://psmkhere.vercel.app/sitemap.xml
+Sitemap: https://psmk2006.vercel.app/sitemap.xml
