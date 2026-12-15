@@ -1,8 +1,8 @@
-# 🎨 P SRIMANIKANTA Portfolio v2.0
+# 🎨 P SRIMANIKANTA | psmk2006
 
 > An interactive 3D personal portfolio showcase built to highlight developer journey, projects, and technical skills.
 
-Checkout the live version at **[psmkhere.vercel.app](https://psmkhere.vercel.app/)**!
+Checkout the live version at **[psmk2006.vercel.app](https://psmk2006.vercel.app/)**!
 
 ---
 
@@ -41,7 +41,7 @@ Ensure you have **Node.js** (v18+ recommended) and **npm** installed.
 
 1. Navigate to the project directory:
    ```bash
-   cd krishna-portfolio
+   cd psmk2006
    ```
 
 2. Install the node packages:
@@ -73,7 +73,7 @@ npm start
 ## 📂 Directory Layout
 
 ```
-krishna-portfolio/
+psmk2006/
  ├── app/                   # Next.js App Router directories
  │    ├── components/       # UI Components & 3D canvases
  │    │    ├── common/      # Loaders, wrappers & canvas wrappers
