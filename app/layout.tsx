@@ -53,16 +53,12 @@ export const metadata: Metadata = {
 		description:
 			"Aspiring Software Engineer with hands-on experience in full-stack development and AI/ML systems.",
 	},
-	verification: {
-		google: "",
-	},
 };
 
 export const viewport: Viewport = {
 	themeColor: "#000000",
 	initialScale: 1,
 	minimumScale: 1,
-	maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -76,8 +72,8 @@ export default function RootLayout({
 				className={`${soriaFont.variable} ${vercettiFont.variable} font-sans antialiased`}
 			>
 				{children}
+				<GoogleAnalytics gaId={"G-7WD4HM3XRE"} />
 			</body>
-			<GoogleAnalytics gaId={"G-7WD4HM3XRE"} />
 		</html>
 	);
 }

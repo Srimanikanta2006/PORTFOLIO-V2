@@ -76,6 +76,7 @@ const Timeline = ({ progress }: { progress: number }) => {
 
   const [visibleDashedCurvePoints, setVisibleDashedCurvePoints] = useState<THREE.Vector3[]>([]);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useFrame((_, delta) => {
     if (isActive) {
@@ -108,7 +109,7 @@ const Timeline = ({ progress }: { progress: number }) => {
     if (isActive) {
       let i = 0;
       clearInterval(intervalRef.current!);
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         intervalRef.current = setInterval(() => {
           const p = i++ / 100;
           setVisibleDashedCurvePoints(curvePoints.slice(0, Math.max(1, Math.ceil(p * curvePoints.length))));
@@ -120,7 +121,10 @@ const Timeline = ({ progress }: { progress: number }) => {
       clearInterval(intervalRef.current!);
     }
 
-    return () => clearInterval(intervalRef.current!);
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, [isActive]);
 
   return (

@@ -71,7 +71,16 @@ const GridTile = (props: GridTileProps) => {
 
     div.className = 'fixed close';
     div.style.transform = 'rotateX(90deg)';
+    div.setAttribute('role', 'button');
+    div.setAttribute('aria-label', 'Close portal');
+    div.tabIndex = 0;
     div.onclick = () => exitPortal(true);
+    div.onkeydown = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        exitPortal(true);
+      }
+    };
 
     if (!document.querySelector('.close')) {
       document.body.appendChild(div);
@@ -87,7 +96,6 @@ const GridTile = (props: GridTileProps) => {
         duration: 1,
       })
     }
-    document.body.addEventListener('keydown', handleEscape);
     gsap.to(portalRef.current, {
       blend: 1,
       duration: 0.5,
@@ -124,8 +132,22 @@ const GridTile = (props: GridTileProps) => {
         });
       }
     })
-    document.body.removeEventListener('keydown', handleEscape);
   }
+
+  useEffect(() => {
+    if (!isActive) return;
+
+    document.body.addEventListener('keydown', handleEscape);
+
+    return () => document.body.removeEventListener('keydown', handleEscape);
+  }, [isActive]);
+
+  useEffect(() => {
+    return () => {
+      document.querySelectorAll('.close').forEach((element) => element.remove());
+      document.body.style.cursor = 'auto';
+    };
+  }, []);
 
   const fontProps: Partial<TextProps> = {
     font: "./soria-font.ttf",

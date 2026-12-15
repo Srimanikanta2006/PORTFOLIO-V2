@@ -14,9 +14,11 @@ const Preloader = () => {
   // Hacky way to preload the models by setting them on to the scene and
   // removing them after a timeout as the base canvas is shown after a delay.
   useEffect(() => {
-    setTimeout(() => {
+    const timeout = setTimeout(() => {
       setVisible(false);
     }, 0);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   return (<>

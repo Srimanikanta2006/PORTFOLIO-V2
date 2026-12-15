@@ -22,25 +22,30 @@ const Work = () => {
   // ScrollControls doesn't work out of the box, so we have to manually handle
   // the scroll event.
   useEffect(() => {
+    let scrollWrapper: HTMLElement | null = null;
+    let originalScrollWrapper: HTMLElement | null = null;
+
     if (isActive) {
-      const scrollWrapper = document.querySelector('div[style*="z-index: -1"]') as HTMLElement;
-      const originalScrollWrapper = document.querySelector('div[style*="z-index: 1"]') as HTMLElement;
+      scrollWrapper = document.querySelector<HTMLElement>('div[style*="z-index: -1"]');
+      originalScrollWrapper = document.querySelector<HTMLElement>('div[style*="z-index: 1"]');
+
+      if (!scrollWrapper || !originalScrollWrapper) return;
+
       setScrollProgress(0);
       scrollWrapper.addEventListener('scroll', handleScroll)
       scrollWrapper.style.zIndex = '1';
       originalScrollWrapper.style.zIndex = '-1';
-    } else {
-      const scrollWrapper = document.querySelector('div[style*="z-index: 1"]') as HTMLElement;
-      const originalScrollWrapper = document.querySelector('div[style*="z-index: -1"]') as HTMLElement;
-
-      if (scrollWrapper) {
-        scrollWrapper.scrollTo({ top: 0, behavior: 'smooth' });
-        setScrollProgress(0);
-        scrollWrapper.removeEventListener('scroll', handleScroll);
-        scrollWrapper.style.zIndex = '-1';
-        originalScrollWrapper.style.zIndex = '1';
-      }
     }
+
+    return () => {
+      if (!scrollWrapper || !originalScrollWrapper) return;
+
+      scrollWrapper.scrollTo({ top: 0, behavior: 'smooth' });
+      setScrollProgress(0);
+      scrollWrapper.removeEventListener('scroll', handleScroll);
+      scrollWrapper.style.zIndex = '-1';
+      originalScrollWrapper.style.zIndex = '1';
+    };
   }, [isActive]);
 
   return (

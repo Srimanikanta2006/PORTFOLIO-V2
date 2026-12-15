@@ -12,7 +12,7 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
   const [hovered, setHovered] = useState(false);
   const onPointerOver = () => setHovered(true);
   const onPointerOut = () => setHovered(false);
-  const onClick = () => window.open(link.url, '_blank');
+  const onClick = () => window.open(link.url, '_blank', 'noopener,noreferrer');
   const onPointerMove = (e: MouseEvent) => {
     if (isMobile) return;
     const hoverDiv = document.getElementById(`footer-link-${link.name}`);
@@ -34,8 +34,10 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
   };
 
   useEffect(() => {
-    if (!document.getElementById(`footer-link-${link.name}`)) {
-      const hoverDiv = document.createElement('div');
+    let hoverDiv = document.getElementById(`footer-link-${link.name}`);
+
+    if (!hoverDiv) {
+      hoverDiv = document.createElement('div');
       hoverDiv.id = `footer-link-${link.name}`;
       hoverDiv.textContent = link.hoverText ?? link.name.toUpperCase();
       hoverDiv.style.position = 'fixed';
@@ -47,6 +49,8 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => {
       hoverDiv.style.pointerEvents = 'none';
       document.body.appendChild(hoverDiv);
     }
+
+    return () => hoverDiv?.remove();
   }, [])
 
   useEffect(() => {

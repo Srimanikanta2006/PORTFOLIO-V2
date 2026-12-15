@@ -12,24 +12,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Youbrix',
-    date: 'Live Demo',
-    subtext: 'Real-time Watch Party with peer-to-peer calls, screen sharing, synchronized playback, invite links, persistent room chat, and local recording.',
-    urls: [
-      { text: 'LIVE DEMO', url: 'https://youbrix.vercel.app' },
-      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Youbrix' },
-    ],
-  },
-  {
-    title: 'Youbrix',
-    date: 'Live Demo',
-    subtext: 'Razorpay subscriptions, email invoices, quota-based downloads, OTP security, gesture controls, and moderated, translatable comments.',
-    urls: [
-      { text: 'LIVE DEMO', url: 'https://youbrix.vercel.app' },
-      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Youbrix' },
-    ],
-  },
-  {
     title: 'Kannada Sentiment Analysis',
     date: 'Live Demo',
     subtext: 'Hybrid MuRIL BERT + TF-IDF ensemble for Kannada sentiment analysis, reaching 93% accuracy across six emotions with Streamlit.',

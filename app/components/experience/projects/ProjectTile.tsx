@@ -20,6 +20,7 @@ interface ProjectTileProps {
 const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: ProjectTileProps) => {
   const projectRef = useRef<THREE.Group>(null);
   const hoverAnimRef = useRef<gsap.core.Timeline | null>(null);
+  const openTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [hovered, setHovered] = useState(false);
   const isProjectSectionActive = usePortalStore((state) => state.activePortalId === "projects");
   const projectLinks = useMemo(
@@ -91,12 +92,21 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
     }
   }, [isProjectSectionActive]);
 
+  useEffect(() => {
+    return () => {
+      if (openTimeoutRef.current) clearTimeout(openTimeoutRef.current);
+    };
+  }, []);
+
   const handleClick = (e: ThreeEvent<MouseEvent>, url: string) => {
     e.stopPropagation();
     const button = e.eventObject;
     gsap.to(button.position, { z: 0, duration: 0.1 })
       .then(() => gsap.to(button.position, { z: 0.3, duration: 0.3 }));
-    setTimeout(() => window.open(url, '_blank'), 50);
+    openTimeoutRef.current = setTimeout(
+      () => window.open(url, '_blank', 'noopener,noreferrer'),
+      50,
+    );
   };
 
   return (
