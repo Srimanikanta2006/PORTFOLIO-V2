@@ -22,11 +22,20 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
   const hoverAnimRef = useRef<gsap.core.Timeline | null>(null);
   const [hovered, setHovered] = useState(false);
   const isProjectSectionActive = usePortalStore((state) => state.activePortalId === "projects");
+  const projectLinks = useMemo(
+    () => project.urls ?? (project.url ? [{ text: 'VIEW', url: project.url }] : []),
+    [project],
+  );
 
-  const titleProps = useMemo(() => ({
-    font: "./soria-font.ttf",
-    color: "black",
-  }), []);
+  const titleProps = useMemo(() => {
+    const fontSize = project.title.length > 22 ? 0.52 : project.title.length > 14 ? 0.62 : 0.8;
+    return {
+      font: "./soria-font.ttf",
+      color: "black",
+      fontSize,
+      lineHeight: 0.85,
+    };
+  }, [project.title]);
 
   const subtitleProps: Partial<TextProps> = useMemo(() => ({
     font: "./Vercetti-Regular.woff",
@@ -39,7 +48,7 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
     if (!projectRef.current) return;
     hoverAnimRef.current?.kill();
 
-    const [mesh, title, dateGroup, textBox, button] = projectRef.current.children;
+    const [mesh, title, dateGroup, textBox, buttonGroup] = projectRef.current.children;
 
     hoverAnimRef.current = gsap.timeline();
     hoverAnimRef.current
@@ -59,12 +68,12 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
       .to((mesh as THREE.Mesh).material, { opacity: hovered ? 0.95 : 0.3 }, 0)
       .to(mesh.position, { y: hovered ? 1 : 0 }, 0);
 
-    if (project.url) {
+    if (projectLinks.length > 0) {
       hoverAnimRef.current
-        .to(button.scale, { y: hovered ? 1 : 0, x: hovered ? 1 : 0 }, 0)
-        .to(button.position, { z: hovered ? 0.3 : -1 }, 0);
+        .to(buttonGroup.scale, { y: hovered ? 1 : 0, x: hovered ? 1 : 0 }, 0)
+        .to(buttonGroup.position, { z: hovered ? 0.3 : -1 }, 0);
     }
-  }, [hovered]);
+  }, [hovered, projectLinks.length]);
 
   useEffect(() => {
     if (isMobile) {
@@ -82,13 +91,12 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
     }
   }, [isProjectSectionActive]);
 
-  const handleClick = (e: ThreeEvent<MouseEvent>) => {
+  const handleClick = (e: ThreeEvent<MouseEvent>, url: string) => {
     e.stopPropagation();
-    if (!project.url) return;
     const button = e.eventObject;
     gsap.to(button.position, { z: 0, duration: 0.1 })
       .then(() => gsap.to(button.position, { z: 0.3, duration: 0.3 }));
-    setTimeout(() => window.open(project.url, '_blank'), 50);
+    setTimeout(() => window.open(url, '_blank'), 50);
   };
 
   return (
@@ -111,7 +119,7 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
           anchorX="left"
           anchorY="bottom"
           maxWidth={4}
-          fontSize={0.8}>
+          fontSize={titleProps.fontSize}>
           {project.title}
         </Text>
         <group position={[-1.25, 1.4, 0.01]}>
@@ -135,25 +143,32 @@ const ProjectTile = ({ project, index, position, rotation, activeId, onClick }: 
           fontSize={0.2}>
           {project.subtext}
         </Text>
-        {project.url && (
+        {projectLinks.length > 0 && (
           <group
-            position={[1.3, -0.6, -1]}
+            position={[projectLinks.length > 1 ? 0.75 : 1.3, -0.6, -1]}
             scale={[0, 0, 1]}
-            onClick={handleClick}
-            onPointerOver={() => document.body.style.cursor = 'pointer'}
-            onPointerOut={() => document.body.style.cursor = 'auto'}>
-            <mesh>
-              <boxGeometry args={[1.1, 0.4, 0.2]} />
-              <meshBasicMaterial color="#222" />
-              <Edges color="white" lineWidth={1} />
-            </mesh>
-            <Text
-              {...subtitleProps}
-              color="white"
-              position={[-0.4, 0.15, 0.2]}
-              fontSize={0.25}>
-              VIEW ↗
-            </Text>
+          >
+            {projectLinks.map((link, linkIndex) => (
+              <group
+                key={link.url}
+                position={[projectLinks.length > 1 ? (linkIndex === 0 ? -0.65 : 0.65) : 0, 0, 0]}
+                onClick={(e) => handleClick(e, link.url)}
+                onPointerOver={() => document.body.style.cursor = 'pointer'}
+                onPointerOut={() => document.body.style.cursor = 'auto'}>
+                <mesh>
+                  <boxGeometry args={[1.1, 0.4, 0.2]} />
+                  <meshBasicMaterial color="#222" />
+                  <Edges color="white" lineWidth={1} />
+                </mesh>
+                <Text
+                  {...subtitleProps}
+                  color="white"
+                  position={[-0.45, 0.15, 0.2]}
+                  fontSize={0.18}>
+                  {link.text} ↗
+                </Text>
+              </group>
+            ))}
           </group>
         )}
       </group>

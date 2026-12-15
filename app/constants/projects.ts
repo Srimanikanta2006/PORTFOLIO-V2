@@ -3,33 +3,63 @@ import { Project } from "../types";
 // TODO: Move this to API
 export const PROJECTS: Project[] = [
   {
-    title: 'AuraSync',
-    date: 'Jan 2026',
-    subtext: 'A brutalist design website created for the Srijan hackathon at Jadavpur University, showcasing bold design and rapid prototyping.',
-    url: 'https://srijan26-snap-syntax-allnighters.vercel.app',
+    title: 'Youbrix',
+    date: 'Live Demo',
+    subtext: 'Full-stack Next.js streaming platform with Node.js, MongoDB, JWT/Firebase authentication, 20+ REST APIs, WebRTC, WebSockets, and Vercel hosting.',
+    urls: [
+      { text: 'LIVE DEMO', url: 'https://youbrix.vercel.app' },
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Youbrix' },
+    ],
   },
   {
-    title: 'PaisaTrack',
-    date: 'Dec 2025',
-    subtext: 'A smart finance tracking platform built with React and Tailwind CSS, featuring interactive dashboards and financial insights.',
-    url: 'https://paisatrack-nine.vercel.app',
+    title: 'Youbrix',
+    date: 'Live Demo',
+    subtext: 'Real-time Watch Party with peer-to-peer calls, screen sharing, synchronized playback, invite links, persistent room chat, and local recording.',
+    urls: [
+      { text: 'LIVE DEMO', url: 'https://youbrix.vercel.app' },
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Youbrix' },
+    ],
   },
   {
-    title: 'SafePay AI',
-    date: 'Nov 2025',
-    subtext: 'An AI-powered fraud detection system prototype designed for secure digital transactions and real-time security alerts.',
-    url: 'https://rival-sunset-90238895.figma.site',
+    title: 'Youbrix',
+    date: 'Live Demo',
+    subtext: 'Razorpay subscriptions, email invoices, quota-based downloads, OTP security, gesture controls, and moderated, translatable comments.',
+    urls: [
+      { text: 'LIVE DEMO', url: 'https://youbrix.vercel.app' },
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Youbrix' },
+    ],
   },
   {
-    title: 'QuickKart',
-    date: 'Oct 2025',
-    subtext: 'A fully responsive e-commerce retail platform showcasing modern UI structure and essential digital retail features.',
-    url: 'https://quick-kart-azure.vercel.app',
+    title: 'Kannada Sentiment Analysis',
+    date: 'Live Demo',
+    subtext: 'Hybrid MuRIL BERT + TF-IDF ensemble for Kannada sentiment analysis, reaching 93% accuracy across six emotions with Streamlit.',
+    urls: [
+      { text: 'LIVE DEMO', url: 'https://kannada-sentiment-analysis.streamlit.app' },
+    ],
   },
   {
-    title: 'PORTFOLIOv2',
-    date: 'Feb 2026',
-    subtext: 'The current interactive 3D portfolio project, developed with Next.js, Framer Motion, and Three.js to showcase my creative engineering journey.',
-    url: 'https://github.com/KRISHNA0R/PORTFOLIOv2',
+    title: 'DigitVision',
+    date: 'GitHub',
+    subtext: 'CNN and KNN models on 70K MNIST samples, achieving approximately 99% and 97% accuracy, with OpenCV preprocessing and evaluation analytics.',
+    urls: [
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/DigitVision' },
+    ],
+  },
+  {
+    title: '3D Particle Project',
+    date: 'Live Demo',
+    subtext: 'Browser-based Three.js and MediaPipe Hands playground with real-time hand tracking, gesture-controlled particle shapes, zoom, and color controls.',
+    urls: [
+      { text: 'LIVE DEMO', url: 'https://3dparticleproject.vercel.app/' },
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/3D-Particle-Project' },
+    ],
+  },
+  {
+    title: 'Peek-a-boo',
+    date: 'GitHub',
+    subtext: 'Apple-style dynamic island and floating video HUD for Windows that lets you glance at YouTube videos while coding without alt-tabbing.',
+    urls: [
+      { text: 'GITHUB', url: 'https://github.com/Srimanikanta2006/Peek-A-Boo' },
+    ],
   },
 ];
